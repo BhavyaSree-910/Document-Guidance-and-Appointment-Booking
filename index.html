@@ -1,0 +1,1568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Document Guidance and Appointment Booking</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f9f9f9;
+    text-align: center;
+}
+
+/* Login Styles */
+.login-section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background: linear-gradient(135deg, #ff8c00 0%, #ffa500 100%);
+}
+
+.login-container {
+    background: white;
+    padding: 40px;
+    border-radius: 10px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    width: 100%;
+    max-width: 400px;
+    text-align: center;
+}
+
+.login-container h2 {
+    margin-bottom: 30px;
+    color: #333;
+}
+
+.form-group {
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 16px;
+    box-sizing: border-box;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 5px rgba(102, 126, 234, 0.5);
+}
+
+.login-btn {
+    width: 100%;
+    padding: 12px;
+    background: #667eea;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.login-btn:hover {
+    background: #5a6fd8;
+}
+
+.error {
+    color: red;
+    font-size: 14px;
+    margin-top: 10px;
+    display: none;
+}
+
+/* Header */
+.header {
+    display: flex;
+    justify-content: space-between;
+    padding: 15px 30px;
+    background: #ffffff;
+    border-bottom: 1px solid #ddd;
+}
+
+.online {
+    color: green;
+    font-weight: bold;
+}
+
+/* Home Section */
+.hero {
+    padding: 50px 20px;
+}
+
+.subtitle {
+    color: #f57c00;
+    font-size: 18px;
+}
+
+.features span {
+    margin: 10px;
+    display: inline-block;
+}
+
+.buttons {
+    margin-top: 30px;
+}
+
+.btn {
+    padding: 12px 25px;
+    margin: 10px;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+    border: none;
+}
+
+.primary {
+    background: #f57c00;
+    color: white;
+}
+
+.outline {
+    background: white;
+    border: 2px solid #f57c00;
+    color: #f57c00;
+}
+
+/* Services Section */
+.services {
+    padding: 40px 20px;
+    display: none;
+}
+
+.service-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 20px;
+    max-width: 900px;
+    margin: auto;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    cursor: pointer;
+}
+
+.card:hover {
+    transform: scale(1.05);
+}
+
+/* Footer */
+.footer {
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    background: white;
+    display: flex;
+    justify-content: space-around;
+    padding: 10px 0;
+    border-top: 1px solid #ddd;
+}
+
+/* Officer Dashboard Styles */
+.officer-dashboard {
+    display: none;
+    padding: 20px;
+}
+
+.dashboard-container {
+    max-width: 1200px;
+    margin: auto;
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+.dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.dashboard-header h1 {
+    color: #333;
+    margin: 0;
+}
+
+.logout {
+    padding: 10px 20px;
+    background: #dc3545;
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+}
+
+.logout:hover {
+    background: #c82333;
+}
+
+.table-container {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+th, td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+}
+
+th {
+    background: #f8f9fa;
+    font-weight: bold;
+    color: #333;
+}
+
+tr:hover {
+    background: #f1f1f1;
+}
+
+.approve {
+    background: #28a745;
+    color: white;
+}
+
+.reject {
+    background: #dc3545;
+    color: white;
+}
+
+.status {
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.pending {
+    background: #ffc107;
+    color: #212529;
+}
+
+.approved {
+    background: #28a745;
+    color: white;
+}
+
+.rejected {
+    background: #dc3545;
+    color: white;
+}
+
+@media (max-width: 768px) {
+    .dashboard-container {
+        padding: 10px;
+    }
+    
+    th, td {
+        padding: 8px;
+        font-size: 14px;
+    }
+    
+    .btn {
+        padding: 6px 12px;
+        font-size: 12px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Login / Registration Section -->
+<div id="loginSection" class="login-section">
+    <div class="login-container">
+        <h2 id="authTitle">Login</h2>
+
+        <form id="authForm" onsubmit="return false;">
+            <div id="registrationFields" style="display: none;">
+                <div class="form-group">
+                    <label for="regEmail">Email</label>
+                    <input type="email" id="regEmail" name="regEmail" placeholder="Email">
+                </div>
+                <div class="form-group">
+                    <label for="regRole">Role</label>
+                    <select id="regRole" name="regRole">
+                        <option value="">Select Role</option>
+                        <option value="Citizen">Citizen</option>
+                        <option value="BankOfficer">Bank Officer</option>
+                        <option value="GazettedOfficer">Gazetted Officer</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="username">Username</label>
+                <input type="text" id="username" name="username" required>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" required>
+            </div>
+
+            <div id="confirmPasswordGroup" class="form-group" style="display: none;">
+                <label for="confirmPassword">Confirm Password</label>
+                <input type="password" id="confirmPassword" name="confirmPassword">
+            </div>
+
+            <button id="authBtn" type="button" class="login-btn" onclick="submitAuth()">Login</button>
+            <div id="errorMessage" class="error"></div>
+        </form>
+
+        <p id="toggleText" style="margin-top: 15px; font-size: 14px;">
+            New user? <a href="#" onclick="switchToRegister(event)">Create account</a>
+        </p>
+    </div>
+</div>
+
+<!-- Citizen Interface -->
+<div id="citizenInterface" style="display: none;">
+
+<!-- Header -->
+<div class="header">
+    <h3>Document Guidance and Appointment Booking</h3>
+    <div style="display: flex; align-items: center; gap: 20px;">
+        <span class="online">● Online</span>
+        <a href="#" class="logout" onclick="logout(event)" style="padding: 8px 16px; background: #667eea; color: white; text-decoration: none; border-radius: 5px; cursor: pointer;">Logout</a>
+    </div>
+</div>
+
+<!-- HOME PAGE -->
+<div id="home" class="hero">
+    <h1>Document Guidance and Appointment Booking</h1>
+    <p class="subtitle">Easy access to document guidance and appointment booking</p>
+    <p>All government and bank services in one place – easy and fast</p>
+
+    <div class="features">
+        <span>✔ Document Guidance</span>
+        <span>✔ Appointment Booking</span>
+    </div>
+
+    <div class="buttons">
+        <button class="btn primary" onclick="showServices()">Let's Begin →</button>
+        <button class="btn outline" onclick="openAppointmentModal()">📅 Book Appointment</button>
+    </div>
+</div>
+
+<!-- SERVICES PAGE -->
+<div id="services" class="services">
+    <h1>Select a Service</h1>
+    <p>Choose the service you need</p>
+
+    <div class="service-grid">
+        <div class="card" onclick="showGovernmentServices()">🏛️<h3>Government Services</h3><p>Sachivalayam Services</p></div>
+        <div class="card" onclick="showBankServices()">🏦<h3>Bank Services</h3><p>Account Opening, Loans, Cards</p></div>
+    </div>
+
+    <br>
+    <button class="btn outline" onclick="goHome()">← Back to Home</button>
+</div>
+
+<!-- BANK SERVICES PAGE -->
+<div id="bank-services" class="services" style="display: none;">
+    <h1>Bank Services</h1>
+    <p>Select a category</p>
+
+    <div class="service-grid">
+        <div class="card" onclick="openBankModal('account')">📋<h3>Account Opening</h3></div>
+        <div class="card" onclick="openBankModal('loans')">💰<h3>Loans</h3></div>
+        <div class="card" onclick="openBankModal('cards')">💳<h3>ATM / Debit Card</h3></div>
+        <div class="card" onclick="openBankModal('credit')">💳<h3>Credit Card</h3></div>
+        <div class="card" onclick="openBankModal('internet')">🌐<h3>Internet Banking</h3></div>
+        <div class="card" onclick="openBankModal('kyc')">🔒<h3>KYC Update</h3></div>
+    </div>
+
+    <br>
+    <button class="btn outline" onclick="backToServices()">← Back to Services</button>
+</div>
+
+<!-- GOVERNMENT SERVICES PAGE -->
+<div id="government-services" class="services" style="display: none;">
+    <h1>Government Services</h1>
+    <p>Choose the service you need</p>
+
+    <div class="service-grid">
+        <div class="card" onclick="openGovernmentModal('certificates')">📄<h3>Certificates</h3><p>Birth, Death, Caste, Income</p></div>
+        <div class="card" onclick="openPensionModal()">💳<h3>Pensions</h3><p>Old Age, Disability, Widow</p></div>
+        <div class="card" onclick="openGovernmentModal('land_records')">📍<h3>Land Records</h3><p>Passbook, Adangal</p></div>
+        <div class="card" onclick="openGovernmentModal('ration_card')">🛒<h3>Ration Card</h3></div>
+        <div class="card" onclick="openGovernmentModal('aadhaar')">🆔<h3>Aadhaar</h3></div>
+        <div class="card" onclick="openGovernmentModal('welfare')">❤️<h3>Welfare Schemes</h3></div>
+    </div>
+
+    <br>
+    <button class="btn outline" onclick="backToServices()">← Back to Services</button>
+</div>
+
+<!-- APPOINTMENTS PAGE -->
+<div id="appointments" class="services" style="display: none;">
+    <h1>Your Appointments</h1>
+    <p>View your booked appointments</p>
+
+    <div style="max-width: 800px; margin: auto;">
+        <h2>Your Bookings</h2>
+        <div id="userBookings" style="border: 1px solid #ddd; padding: 10px; margin-bottom: 20px; min-height: 50px;">
+            <p>No bookings yet.</p>
+        </div>
+    </div>
+
+    <br>
+    <button class="btn outline" onclick="goHome()">← Back to Home</button>
+</div>
+
+<!-- QUEUE STATUS PAGE -->
+<div id="queue-status" class="services" style="display: none;">
+    <h1>Queue Status</h1>
+    <p>Current queue of appointments</p>
+
+    <div style="max-width: 800px; margin: auto;">
+        <div style="border: 1px solid #ddd; padding: 10px;">
+            <p>Current queue:</p>
+            <ul id="queueListStatus">
+                <li>John Doe - 10:00 AM</li>
+                <li>Jane Smith - 10:15 AM</li>
+                <li>Bob Johnson - 10:30 AM</li>
+                <li>Alice Brown - 10:45 AM</li>
+                <!-- User's position will be added here -->
+            </ul>
+        </div>
+    </div>
+
+    <br>
+    <button class="btn outline" onclick="goHome()">← Back to Home</button>
+</div>
+
+<!-- Footer -->
+<div class="footer">
+    <span onclick="goHome()">Home</span>
+    <span onclick="showServices()">Services</span>
+    <span onclick="showAppointments()">Appointments</span>
+    <span onclick="showQueueStatus()">Queue Status</span>
+</div>
+
+</div> <!-- End Citizen Interface -->
+
+<!-- Officer Dashboard -->
+<div id="officerDashboard" class="officer-dashboard">
+    <div class="dashboard-container">
+        <div class="dashboard-header">
+            <div>
+                <h1>Officer Dashboard - Appointment Management</h1>
+                <p style="margin:0; color:#555; font-size:14px;" id="officerRoleLabel">Role: </p>
+            </div>
+            <a href="#" class="logout" onclick="logout()">Logout</a>
+        </div>
+        
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>User Name</th>
+                        <th>Category</th>
+                        <th>Requested Date</th>
+                        <th>Requested Time</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="appointmentsTable">
+                    <!-- Sample data -->
+                    <tr>
+                        <td>John Doe</td>
+                        <td>Pension</td>
+                        <td>2026-03-28</td>
+                        <td>10:00 AM</td>
+                        <td><span class="status pending">Pending</span></td>
+                        <td>
+                            <button class="btn approve" onclick="updateStatus(this, 'approved')">Approve</button>
+                            <button class="btn reject" onclick="updateStatus(this, 'rejected')">Reject</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Jane Smith</td>
+                        <td>Certificates</td>
+                        <td>2026-03-29</td>
+                        <td>2:30 PM</td>
+                        <td><span class="status approved">Approved</span></td>
+                        <td>
+                            <button class="btn approve" onclick="updateStatus(this, 'approved')">Approve</button>
+                            <button class="btn reject" onclick="updateStatus(this, 'rejected')">Reject</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Bob Johnson</td>
+                        <td>Bank Account</td>
+                        <td>2026-03-30</td>
+                        <td>11:15 AM</td>
+                        <td><span class="status rejected">Rejected</span></td>
+                        <td>
+                            <button class="btn approve" onclick="updateStatus(this, 'approved')">Approve</button>
+                            <button class="btn reject" onclick="updateStatus(this, 'rejected')">Reject</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Alice Brown</td>
+                        <td>Loan Application</td>
+                        <td>2026-03-31</td>
+                        <td>4:00 PM</td>
+                        <td><span class="status pending">Pending</span></td>
+                        <td>
+                            <button class="btn approve" onclick="updateStatus(this, 'approved')">Approve</button>
+                            <button class="btn reject" onclick="updateStatus(this, 'rejected')">Reject</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- Modals for Citizen Interface -->
+<div id="appointmentModal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.5); align-items:center; justify-content:center;">
+    <div style="background:white; width:95%; max-width:460px; margin:auto; border-radius:10px; padding:20px; text-align:left; position:relative;">
+        <button onclick="closeAppointmentModal()" style="position:absolute; right:12px; top:12px; border:none; background:#eee; padding:6px 10px; border-radius:6px; cursor:pointer;">✕</button>
+        <h2>Book Appointment</h2>
+        <p>Select preferred date and time, then confirm booking.</p>
+
+        <div style="margin-bottom:10px;">
+            <label>Date:<br><input id="appointmentDate" type="date" style="width:100%; padding:8px; margin-top:5px;"></label>
+        </div>
+
+        <div style="margin-bottom:10px;">
+            <label>Time:<br><input id="appointmentTime" type="time" style="width:100%; padding:8px; margin-top:5px;"></label>
+        </div>
+
+        <div id="slotInstructions" style="margin-bottom:10px; color:#333; font-size:14px;">Available slots (select one):</div>
+        <div id="availableSlots" style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:10px;"></div>
+
+        <div id="bookAppointmentBtn" style="display:none; margin-bottom:10px;">
+            <button class="btn primary" onclick="confirmAppointment()">Confirm Booking</button>
+        </div>
+
+        <div id="appointmentMessage" style="margin-bottom:12px; color:#007700; font-weight:bold; display:none;"></div>
+
+        <div style="text-align:right;">
+            <button class="btn outline" onclick="closeAppointmentModal()">Cancel</button>
+        </div>
+    </div>
+</div>
+
+<div id="pensionModal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.5); align-items:center; justify-content:center;">
+    <div style="background:white; width:90%; max-width:600px; margin:auto; border-radius:10px; padding:20px; text-align:left; position:relative;">
+        <button onclick="closePensionModal()" style="position:absolute; right:12px; top:12px; border:none; background:#eee; padding:6px 10px; border-radius:6px; cursor:pointer;">✕</button>
+        <h2>Documents Needed</h2>
+        <p>Select the pension type and tick the documents you have. Completion shows progress.</p>
+
+        <div style="margin-bottom:12px">
+            <label><input type="radio" name="pensionType" value="old" onchange="setPensionType('old')"> 🧓 Old Age Pension</label>
+            &nbsp;&nbsp;
+            <label><input type="radio" name="pensionType" value="widow" onchange="setPensionType('widow')"> 👩‍🦳 Widow Pension</label>
+            &nbsp;&nbsp;
+            <label><input type="radio" name="pensionType" value="disabled" onchange="setPensionType('disabled')"> ♿ Disabled Pension</label>
+            &nbsp;&nbsp;
+            <label><input type="radio" name="pensionType" value="none" onchange="setPensionType('none')" checked> None</label>
+        </div>
+
+        <div id="docsList" style="max-height:300px; overflow:auto; padding:6px 0; border-top:1px solid #eee; border-bottom:1px solid #eee; margin-bottom:12px">
+            <!-- checkboxes inserted here -->
+        </div>
+
+        <div style="margin-bottom:10px">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+                <strong>Completion</strong>
+                <span id="percentLabel">0%</span>
+            </div>
+            <div style="background:#f1f1f1; height:12px; border-radius:8px; margin-top:6px;">
+                <div id="progressBar" style="height:12px; width:0%; background:#4caf50; border-radius:8px;"></div>
+            </div>
+        </div>
+
+        <div style="text-align:right">
+            <button class="btn outline" onclick="donePensionModal()">Done</button>
+        </div>
+    </div>
+</div>
+
+<div id="bankModal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.5); align-items:center; justify-content:center;">
+    <div style="background:white; width:90%; max-width:600px; margin:auto; border-radius:10px; padding:20px; text-align:left; position:relative;">
+        <button onclick="closeBankModal()" style="position:absolute; right:12px; top:12px; border:none; background:#eee; padding:6px 10px; border-radius:6px; cursor:pointer;">✕</button>
+        <h2 id="bankTitle">Documents Needed</h2>
+        <p>Tick the documents you have. Completion shows progress.</p>
+
+        <div id="bankDocsList" style="max-height:300px; overflow:auto; padding:6px 0; border-top:1px solid #eee; border-bottom:1px solid #eee; margin-bottom:12px">
+            <!-- checkboxes inserted here -->
+        </div>
+
+        <div style="margin-bottom:10px">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+                <strong>Completion</strong>
+                <span id="bankPercentLabel">0%</span>
+            </div>
+            <div style="background:#f1f1f1; height:12px; border-radius:8px; margin-top:6px;">
+                <div id="bankProgressBar" style="height:12px; width:0%; background:#4caf50; border-radius:8px;"></div>
+            </div>
+        </div>
+
+        <div style="text-align:right">
+            <button class="btn outline" onclick="doneBankModal()">Done</button>
+        </div>
+    </div>
+</div>
+
+<div id="governmentModal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.5); align-items:center; justify-content:center;">
+    <div style="background:white; width:90%; max-width:600px; margin:auto; border-radius:10px; padding:20px; text-align:left; position:relative;">
+        <button onclick="closeGovernmentModal()" style="position:absolute; right:12px; top:12px; border:none; background:#eee; padding:6px 10px; border-radius:6px; cursor:pointer;">✕</button>
+        <h2 id="governmentTitle">Documents Needed</h2>
+        <p>Tick the documents you have. Completion shows progress.</p>
+
+        <div id="governmentDocsList" style="max-height:300px; overflow:auto; padding:6px 0; border-top:1px solid #eee; border-bottom:1px solid #eee; margin-bottom:12px">
+            <!-- checkboxes inserted here -->
+        </div>
+
+        <div style="margin-bottom:10px">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+                <strong>Completion</strong>
+                <span id="governmentPercentLabel">0%</span>
+            </div>
+            <div style="background:#f1f1f1; height:12px; border-radius:8px; margin-top:6px;">
+                <div id="governmentProgressBar" style="height:12px; width:0%; background:#4caf50; border-radius:8px;"></div>
+            </div>
+        </div>
+
+        <div style="text-align:right">
+            <button class="btn outline" onclick="doneGovernmentModal()">Done</button>
+        </div>
+    </div>
+</div>
+
+<!-- JavaScript -->
+<script>
+let currentUser = null;
+
+function getUsers() {
+    return JSON.parse(localStorage.getItem('users') || '[]');
+}
+
+function setUsers(users) {
+    localStorage.setItem('users', JSON.stringify(users));
+}
+
+function showError(message) {
+    const errorMessage = document.getElementById('errorMessage');
+    errorMessage.textContent = message;
+    errorMessage.style.display = 'block';
+}
+
+function clearError() {
+    const errorMessage = document.getElementById('errorMessage');
+    errorMessage.textContent = '';
+    errorMessage.style.display = 'none';
+}
+
+function switchToRegister(event) {
+    event.preventDefault();
+    document.getElementById('authTitle').innerText = 'Register';
+    document.getElementById('authBtn').innerText = 'Create Account';
+    document.getElementById('confirmPasswordGroup').style.display = 'block';
+    document.getElementById('registrationFields').style.display = 'block';
+    document.getElementById('toggleText').innerHTML = 'Already have an account? <a href="#" onclick="switchToLogin(event)">Login</a>';
+    clearError();
+}
+
+function switchToLogin(event) {
+    event.preventDefault();
+    document.getElementById('authTitle').innerText = 'Login';
+    document.getElementById('authBtn').innerText = 'Login';
+    document.getElementById('confirmPasswordGroup').style.display = 'none';
+    document.getElementById('registrationFields').style.display = 'none';
+    document.getElementById('toggleText').innerHTML = 'New user? <a href="#" onclick="switchToRegister(event)">Create account</a>';
+    clearError();
+}
+
+function submitAuth() {
+    const mode = document.getElementById('authTitle').innerText;
+    const username = document.getElementById('username').value.trim();
+    const password = document.getElementById('password').value;
+    
+    if (!username || !password) {
+        showError('Username and password are required.');
+        return;
+    }
+    
+    if (mode === 'Register') {
+        const email = document.getElementById('regEmail').value.trim();
+        const role = document.getElementById('regRole').value;
+        const confirmPassword = document.getElementById('confirmPassword').value;
+
+        if (!email || !role || !confirmPassword) {
+            showError('All registration fields are required.');
+            return;
+        }
+
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailRegex.test(email)) {
+            showError('Please enter a valid email address.');
+            return;
+        }
+
+        if (password !== confirmPassword) {
+            showError('Password and confirm password must match.');
+            return;
+        }
+
+        const users = getUsers();
+        if (users.some(u => u.username.toLowerCase() === username.toLowerCase())) {
+            showError('Username already exists. Pick another username.');
+            return;
+        }
+
+        users.push({ username, password, email, role, bookings: [] });
+        setUsers(users);
+        clearError();
+        alert('Registration successful. Please login now.');
+        switchToLogin(new Event('click'));
+        return;
+    }
+
+    // Login mode
+    const users = getUsers();
+    const user = users.find(u => u.username.toLowerCase() === username.toLowerCase() && u.password === password);
+    if (!user) {
+        showError('User not found or incorrect password.');
+        return;
+    }
+    
+    currentUser = user;
+    clearError();
+    document.getElementById('loginSection').style.display = 'none';
+
+    // Load user's bookings
+    userBookings = user.bookings || [];
+
+    if (user.role === 'Citizen') {
+        document.getElementById('citizenInterface').style.display = 'block';
+    } else if (user.role === 'BankOfficer' || user.role === 'GazettedOfficer') {
+        document.getElementById('officerDashboard').style.display = 'block';
+        const roleLabel = document.getElementById('officerRoleLabel');
+        if (roleLabel) {
+            roleLabel.textContent = 'Role: ' + (user.role === 'BankOfficer' ? 'Bank Officer' : 'Gazetted Officer');
+        }
+        filterOfficerRequests();
+    }
+}
+
+// initialize UI state
+switchToLogin(new Event('click'));
+
+function showServices() {
+    document.getElementById("home").style.display = "none";
+    document.getElementById("services").style.display = "block";
+    document.getElementById("bank-services").style.display = "none";
+    document.getElementById("government-services").style.display = "none";
+    document.getElementById("appointments").style.display = "none";
+    document.getElementById("queue-status").style.display = "none";
+}
+
+function goHome() {
+    document.getElementById("services").style.display = "none";
+    document.getElementById("bank-services").style.display = "none";
+    document.getElementById("government-services").style.display = "none";
+    document.getElementById("appointments").style.display = "none";
+    document.getElementById("queue-status").style.display = "none";
+    document.getElementById("home").style.display = "block";
+}
+
+function showBankServices() {
+    document.getElementById("services").style.display = "none";
+    document.getElementById("bank-services").style.display = "block";
+}
+
+function showGovernmentServices() {
+    document.getElementById("services").style.display = "none";
+    document.getElementById("government-services").style.display = "block";
+}
+
+function showAppointments() {
+    document.getElementById("home").style.display = "none";
+    document.getElementById("services").style.display = "none";
+    document.getElementById("bank-services").style.display = "none";
+    document.getElementById("government-services").style.display = "none";
+    document.getElementById("appointments").style.display = "block";
+    document.getElementById("queue-status").style.display = "none";
+    updateAppointments();
+}
+
+function showQueueStatus() {
+    document.getElementById("home").style.display = "none";
+    document.getElementById("services").style.display = "none";
+    document.getElementById("bank-services").style.display = "none";
+    document.getElementById("government-services").style.display = "none";
+    document.getElementById("appointments").style.display = "none";
+    document.getElementById("queue-status").style.display = "block";
+    updateQueueStatus();
+}
+
+function backToServices() {
+    document.getElementById("bank-services").style.display = "none";
+    document.getElementById("government-services").style.display = "none";
+    document.getElementById("services").style.display = "block";
+}
+
+// Pension modal logic
+const baseDocs = [
+    'Aadhaar Card',
+    'Ration Card',
+    'Address Proof',
+    'Age Proof (Aadhaar / Doctor certificate)',
+    'Bank Account / Post Office Account',
+    'Passport Photo',
+    'Mobile Number'
+];
+
+const extras = {
+    old: 'Age Proof (60+)',
+    widow: "Husband's Death Certificate",
+    disabled: 'Disability Medical Certificate'
+};
+
+let currentType = 'none';
+let checkedDocs = {}; // map doc -> boolean
+
+function openPensionModal() {
+    document.getElementById('pensionModal').style.display = 'flex';
+    // reset or keep previous selections; keep them so user can toggle
+    renderDocs();
+}
+
+function closePensionModal() {
+    document.getElementById('pensionModal').style.display = 'none';
+}
+
+function setPensionType(type) {
+    currentType = type;
+    renderDocs();
+}
+
+function renderDocs() {
+    const container = document.getElementById('docsList');
+    container.innerHTML = '';
+
+    // compute required docs
+    const req = [...baseDocs];
+    if (currentType && currentType !== 'none' && extras[currentType]) {
+        if (!req.includes(extras[currentType])) req.push(extras[currentType]);
+    }
+
+    // ensure checkedDocs has keys for all req docs
+    req.forEach(d => { if (checkedDocs[d] === undefined) checkedDocs[d] = false; });
+
+    // render checkboxes
+    req.forEach((doc, idx) => {
+        const id = 'doc_' + idx;
+        const div = document.createElement('div');
+        div.style.padding = '6px 0';
+        div.innerHTML = `<label style="cursor:pointer"><input type="checkbox" id="${id}" ${checkedDocs[doc] ? 'checked' : ''} onchange="toggleDoc(${idx})"> ${doc}</label>`;
+        container.appendChild(div);
+    });
+
+    // show extra note for pension type
+    if (currentType && currentType !== 'none') {
+        const note = document.createElement('div');
+        note.style.marginTop = '8px';
+        note.style.fontSize = '13px';
+        note.style.color = '#555';
+        note.textContent = 'Extra Based on Pension Type: ' + (extras[currentType] || '—');
+        container.appendChild(note);
+    }
+
+    updateProgress();
+}
+
+function toggleDoc(idx) {
+    // determine doc based on current rendering
+    const container = document.getElementById('docsList');
+    const inputs = container.querySelectorAll('input[type=checkbox]');
+    const labels = Array.from(container.querySelectorAll('div')).filter(d=>d.querySelector('input'));
+    if (inputs[idx]) {
+        const labelText = labels[idx].innerText.trim();
+        checkedDocs[labelText] = inputs[idx].checked;
+    }
+    updateProgress();
+}
+
+function updateProgress() {
+    const container = document.getElementById('docsList');
+    const labels = Array.from(container.querySelectorAll('div')).filter(d=>d.querySelector('input'));
+    const requiredCount = labels.length;
+    let checkedCount = 0;
+    labels.forEach(div => {
+        const txt = div.innerText.trim();
+        if (checkedDocs[txt]) checkedCount++;
+    });
+    const percent = requiredCount === 0 ? 0 : Math.round((checkedCount / requiredCount) * 100);
+
+    document.getElementById('percentLabel').innerText = percent + '%';
+    document.getElementById('progressBar').style.width = percent + '%';
+}
+
+function donePensionModal() {
+    const container = document.getElementById('docsList');
+    const labels = Array.from(container.querySelectorAll('div')).filter(d=>d.querySelector('input'));
+    const requiredCount = labels.length;
+    let checkedCount = 0;
+    labels.forEach(div => {
+        const txt = div.innerText.trim();
+        if (checkedDocs[txt]) checkedCount++;
+    });
+    if (requiredCount > 0 && checkedCount === requiredCount) {
+        closePensionModal();
+        currentService = 'Pension';
+        openAppointmentModal();
+    } else {
+        closePensionModal();
+    }
+}
+
+// Government modal logic
+const governmentDocs = {
+    certificates: [
+        'Aadhaar Card',
+        'Application Form',
+        'Address Proof',
+        'Passport Size Photos',
+        'Mobile Number'
+    ],
+    land_records: [
+        'Aadhaar Card',
+        'Land Survey Number',
+        'Old Passbook Copy',
+        'Sale Deed Copy',
+        'Application Form',
+        'Mobile Number'
+    ],
+    ration_card: [
+        'Aadhaar Cards of Family Members',
+        'Address Proof',
+        'Income Certificate',
+        'Passport Photos',
+        'Electricity Bill',
+        'Old Ration Card (for update)'
+    ],
+    aadhaar: [
+        'Proof of Identity (PAN / Voter ID)',
+        'Proof of Address (Electricity Bill / Ration Card)',
+        'Birth Certificate (for DOB)',
+        'Mobile Number'
+    ],
+    welfare: [
+        'Aadhaar Card',
+        'Income Certificate',
+        'Caste Certificate',
+        'Bank Passbook',
+        'Passport Photos',
+        'Mobile Number',
+        'Residence Proof'
+    ]
+};
+
+let currentGovernmentCategory = '';
+let governmentCheckedDocs = {};
+
+function openGovernmentModal(category) {
+    currentGovernmentCategory = category;
+    const titleMap = {
+        certificates: 'Certificates',
+        land_records: 'Land Records',
+        ration_card: 'Ration Card',
+        aadhaar: 'Aadhaar Services',
+        welfare: 'Welfare Schemes'
+    };
+    document.getElementById('governmentTitle').innerText = titleMap[category] + ' Documents Needed';
+    document.getElementById('governmentModal').style.display = 'flex';
+    renderGovernmentDocs();
+}
+
+function closeGovernmentModal() {
+    document.getElementById('governmentModal').style.display = 'none';
+}
+
+function renderGovernmentDocs() {
+    const container = document.getElementById('governmentDocsList');
+    container.innerHTML = '';
+    const req = governmentDocs[currentGovernmentCategory] || [];
+    req.forEach(d => { if (governmentCheckedDocs[d] === undefined) governmentCheckedDocs[d] = false; });
+    req.forEach((doc, idx) => {
+        const id = 'gov_doc_' + idx;
+        const div = document.createElement('div');
+        div.style.padding = '6px 0';
+        div.innerHTML = `<label style="cursor:pointer"><input type="checkbox" id="${id}" ${governmentCheckedDocs[doc] ? 'checked' : ''} onchange="toggleGovernmentDoc(${idx})"> ${doc}</label>`;
+        container.appendChild(div);
+    });
+    updateGovernmentProgress();
+}
+
+function toggleGovernmentDoc(idx) {
+    const container = document.getElementById('governmentDocsList');
+    const inputs = container.querySelectorAll('input[type=checkbox]');
+    const labels = Array.from(container.querySelectorAll('div')).filter(d=>d.querySelector('input'));
+    if (inputs[idx]) {
+        const labelText = labels[idx].innerText.trim();
+        governmentCheckedDocs[labelText] = inputs[idx].checked;
+    }
+    updateGovernmentProgress();
+}
+
+function updateGovernmentProgress() {
+    const container = document.getElementById('governmentDocsList');
+    const labels = Array.from(container.querySelectorAll('div')).filter(d=>d.querySelector('input'));
+    const requiredCount = labels.length;
+    let checkedCount = 0;
+    labels.forEach(div => {
+        const txt = div.innerText.trim();
+        if (governmentCheckedDocs[txt]) checkedCount++;
+    });
+    const percent = requiredCount === 0 ? 0 : Math.round((checkedCount / requiredCount) * 100);
+    document.getElementById('governmentPercentLabel').innerText = percent + '%';
+    document.getElementById('governmentProgressBar').style.width = percent + '%';
+}
+
+function doneGovernmentModal() {
+    const container = document.getElementById('governmentDocsList');
+    const labels = Array.from(container.querySelectorAll('div')).filter(d=>d.querySelector('input'));
+    const requiredCount = labels.length;
+    let checkedCount = 0;
+    labels.forEach(div => {
+        const txt = div.innerText.trim();
+        if (governmentCheckedDocs[txt]) checkedCount++;
+    });
+    if (requiredCount > 0 && checkedCount === requiredCount) {
+        closeGovernmentModal();
+        currentService = 'Government';
+        openAppointmentModal();
+    } else {
+        closeGovernmentModal();
+    }
+}
+
+// Appointment modal logic
+let userBookings = [];
+let selectedSlot = null;
+let currentService = '';
+
+function to24HourString(mins) {
+    const h = Math.floor(mins / 60);
+    const m = mins % 60;
+    return `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}`;
+}
+
+function to12HourString(mins) {
+    let h = Math.floor(mins / 60);
+    const m = mins % 60;
+    const period = h >= 12 ? 'PM' : 'AM';
+    if (h === 0) h = 12;
+    if (h > 12) h -= 12;
+    return `${h}:${String(m).padStart(2,'0')} ${period}`;
+}
+
+function renderAvailableSlots() {
+    const date = document.getElementById('appointmentDate').value;
+    const slotsContainer = document.getElementById('availableSlots');
+    const bookBtn = document.getElementById('bookAppointmentBtn');
+    slotsContainer.innerHTML = '';
+
+    if (!date) {
+        slotsContainer.innerHTML = '<span style="color:#888">Please choose a date to see available slots.</span>';
+        bookBtn.style.display = 'none';
+        return;
+    }
+
+    // Check if date is Monday to Saturday
+    const selectedDate = new Date(date);
+    const dayOfWeek = selectedDate.getDay(); // 0 = Sunday, 1 = Monday, ..., 6 = Saturday
+    if (dayOfWeek === 0) {
+        slotsContainer.innerHTML = '<span style="color:#cc0000">Bookings are not available on Sundays.</span>';
+        bookBtn.style.display = 'none';
+        return;
+    }
+
+    // Check for holidays
+    const holidays = ['2026-01-01', '2026-12-25', '2026-12-26'];
+    if (holidays.includes(date)) {
+        slotsContainer.innerHTML = '<span style="color:#cc0000">Bookings are not available on holidays.</span>';
+        bookBtn.style.display = 'none';
+        return;
+    }
+
+    // Get all existing bookings from all users for the same service
+    const allUsers = getUsers();
+    const bookedSlots = [];
+    allUsers.forEach(user => {
+        if (user.bookings) {
+            user.bookings.forEach(booking => {
+                if (booking.date === date && booking.service === currentService) {
+                    bookedSlots.push(booking.time);
+                }
+            });
+        }
+    });
+
+    const start = 9 * 60 + 15;
+    const end = 16 * 60 + 45;
+    let hasAvailableSlots = false;
+
+    for (let mins = start; mins <= end; mins += 15) {
+        const slot = to24HourString(mins);
+        const slotLabel = to12HourString(mins);
+
+        // Skip if slot is already booked
+        if (bookedSlots.includes(slot)) {
+            continue;
+        }
+
+        hasAvailableSlots = true;
+        const slotEl = document.createElement('button');
+        slotEl.type = 'button';
+        slotEl.style.padding = '8px 12px';
+        slotEl.style.border = '1px solid #ddd';
+        slotEl.style.borderRadius = '4px';
+        slotEl.style.background = (selectedSlot === slot ? '#667eea' : '#fff');
+        slotEl.style.color = (selectedSlot === slot ? '#fff' : '#333');
+        slotEl.style.cursor = 'pointer';
+        slotEl.textContent = slotLabel;
+        slotEl.onclick = function () {
+            selectedSlot = slot;
+            document.getElementById('appointmentTime').value = slot;
+            renderAvailableSlots();
+            bookBtn.style.display = 'block';
+            document.getElementById('availableSlots').style.display = 'none';
+            document.getElementById('slotInstructions').style.display = 'none';
+        };
+        slotsContainer.appendChild(slotEl);
+    }
+
+    if (!hasAvailableSlots) {
+        slotsContainer.innerHTML = '<span style="color:#888">No available slots for this date and service.</span>';
+    }
+
+    bookBtn.style.display = selectedSlot ? 'block' : 'none';
+}
+
+function openAppointmentModal() {
+    document.getElementById('appointmentModal').style.display = 'flex';
+    document.getElementById('appointmentMessage').style.display = 'none';
+    document.getElementById('appointmentDate').value = '';
+    document.getElementById('appointmentTime').value = '';
+    selectedSlot = null;
+    document.getElementById('bookAppointmentBtn').style.display = 'none';
+    document.getElementById('availableSlots').style.display = 'block';
+    document.getElementById('slotInstructions').style.display = 'block';
+    renderAvailableSlots();
+}
+
+// keep slot list updated when date changes
+const appointmentDateInput = document.getElementById('appointmentDate');
+if (appointmentDateInput) {
+    appointmentDateInput.addEventListener('change', renderAvailableSlots);
+}
+
+function closeAppointmentModal() {
+    document.getElementById('appointmentModal').style.display = 'none';
+}
+
+function confirmAppointment() {
+    const date = document.getElementById('appointmentDate').value;
+    let time = document.getElementById('appointmentTime').value;
+    const messageEl = document.getElementById('appointmentMessage');
+
+    if (!date) {
+        messageEl.style.color = '#cc0000';
+        messageEl.innerText = 'Please choose a date first.';
+        messageEl.style.display = 'block';
+        return;
+    }
+
+    // Check if date is Monday to Saturday
+    const selectedDate = new Date(date);
+    const dayOfWeek = selectedDate.getDay(); // 0 = Sunday, 1 = Monday, ..., 6 = Saturday
+    if (dayOfWeek === 0) {
+        messageEl.style.color = '#cc0000';
+        messageEl.innerText = 'Bookings are not available on Sundays.';
+        messageEl.style.display = 'block';
+        return;
+    }
+
+    // Check for holidays (example: add common holidays)
+    const holidays = ['2026-01-01', '2026-12-25', '2026-12-26']; // New Year's Day, Christmas, Boxing Day
+    if (holidays.includes(date)) {
+        messageEl.style.color = '#cc0000';
+        messageEl.innerText = 'Bookings are not available on holidays.';
+        messageEl.style.display = 'block';
+        return;
+    }
+
+    if (!time && selectedSlot) {
+        time = selectedSlot;
+    }
+
+    if (!time) {
+        messageEl.style.color = '#cc0000';
+        messageEl.innerText = 'Please choose a time from available slots or enter time manually.';
+        messageEl.style.display = 'block';
+        return;
+    }
+
+    // Check booking time window: 9:15 AM to 4:45 PM
+    const [hours, minutes] = time.split(':').map(Number);
+    if (hours < 9 || (hours === 9 && minutes < 15)) {
+        messageEl.style.color = '#cc0000';
+        messageEl.innerText = 'Booking is only available from 9:15 AM onwards.';
+        messageEl.style.display = 'block';
+        return;
+    }
+    if (hours > 16 || (hours === 16 && minutes > 45)) {
+        messageEl.style.color = '#cc0000';
+        messageEl.innerText = 'Booking is only available until 4:45 PM.';
+        messageEl.style.display = 'block';
+        return;
+    }
+
+    // Add to user's bookings
+    userBookings.push({ date, time, service: currentService });
+
+    // Save to current user's data
+    if (currentUser) {
+        const users = getUsers();
+        const userIndex = users.findIndex(u => u.username === currentUser.username);
+        if (userIndex !== -1) {
+            if (!users[userIndex].bookings) {
+                users[userIndex].bookings = [];
+            }
+            users[userIndex].bookings.push({ date, time, service: currentService });
+            setUsers(users);
+            currentUser = users[userIndex]; // Update current user reference
+        }
+    }
+
+    messageEl.style.color = '#007700';
+    messageEl.innerText = `Appointment confirmed for ${date} at ${time}.`;
+    messageEl.style.display = 'block';
+
+    setTimeout(() => {
+        closeAppointmentModal();
+        alert(`Appointment booked for ${date} at ${time}.`);
+    }, 1000);
+}
+
+function updateAppointments() {
+    const userBookingsDiv = document.getElementById('userBookings');
+    const bookings = currentUser && currentUser.bookings ? currentUser.bookings : [];
+    if (bookings.length === 0) {
+        userBookingsDiv.innerHTML = '<p>No bookings yet.</p>';
+    } else {
+        let html = '<ul>';
+        bookings.forEach(booking => {
+            html += `<li>${booking.date} at ${booking.time}</li>`;
+        });
+        html += '</ul>';
+        userBookingsDiv.innerHTML = html;
+    }
+}
+
+function updateQueueStatus() {
+    const queueList = document.getElementById('queueListStatus');
+    queueList.innerHTML = '';
+    
+    if (!currentUser || !currentUser.bookings || currentUser.bookings.length === 0) {
+        queueList.innerHTML = '<li>No appointments booked yet.</li>';
+        return;
+    }
+    
+    const userLastBooking = currentUser.bookings[currentUser.bookings.length - 1];
+    const userTime = userLastBooking.time;
+    const userDate = userLastBooking.date;
+    
+    // Sample queue data
+    const sampleQueue = [
+        { name: 'John Doe', time: '10:00 AM', date: '2026-03-27' },
+        { name: 'Jane Smith', time: '10:15 AM', date: '2026-03-27' },
+        { name: 'Bob Johnson', time: '10:30 AM', date: '2026-03-27' },
+        { name: 'Alice Brown', time: '10:45 AM', date: '2026-03-27' },
+        { name: 'Charlie Wilson', time: '11:00 AM', date: '2026-03-27' },
+        { name: 'Diana Prince', time: '2:00 PM', date: '2026-03-27' }
+    ];
+    
+    // Convert times to 24-hour format for comparison
+    function convertTo24Hour(timeStr) {
+        const [time, period] = timeStr.split(' ');
+        let [hours, minutes] = time.split(':').map(Number);
+        if (period === 'PM' && hours !== 12) hours += 12;
+        if (period === 'AM' && hours === 12) hours = 0;
+        return hours * 60 + minutes;
+    }
+    
+    const userTimeInMinutes = convertTo24Hour(userTime);
+    
+    // Filter queue: only show people before user's appointment
+    const queueBefore = sampleQueue.filter(person => {
+        const personTimeInMinutes = convertTo24Hour(person.time);
+        return person.date === userDate && personTimeInMinutes < userTimeInMinutes;
+    });
+    
+    // Sort by time
+    queueBefore.sort((a, b) => {
+        return convertTo24Hour(a.time) - convertTo24Hour(b.time);
+    });
+    
+    // Display queue with count
+    if (queueBefore.length === 0) {
+        const li = document.createElement('li');
+        li.style.fontWeight = 'bold';
+        li.style.color = '#28a745';
+        li.textContent = '✓ You are next!';
+        queueList.appendChild(li);
+    } else {
+        const countLi = document.createElement('li');
+        countLi.style.fontWeight = 'bold';
+        countLi.style.marginBottom = '10px';
+        countLi.style.color = '#667eea';
+        countLi.textContent = `${queueBefore.length} person${queueBefore.length !== 1 ? 's' : ''} ahead of you`;
+        queueList.appendChild(countLi);
+        
+        queueBefore.forEach((person, index) => {
+            const li = document.createElement('li');
+            li.textContent = `${index + 1}. ${person.name} - ${person.time}`;
+            queueList.appendChild(li);
+        });
+    }
+    
+    // Add user's appointment
+    const userLi = document.createElement('li');
+    userLi.style.fontWeight = 'bold';
+    userLi.style.color = '#f57c00';
+    userLi.style.marginTop = '10px';
+    userLi.textContent = `→ You - ${userTime} (${userDate})`;
+    queueList.appendChild(userLi);
+}
+
+// Bank modal logic
+const bankDocs = {
+    account: [
+        'Aadhaar Card',
+        'PAN Card',
+        'Passport Size Photos (2–3)',
+        'Mobile Number',
+        'Email ID',
+        'Address Proof (Electricity bill / Ration card)',
+        'Initial Deposit (bank requirement)'
+    ],
+    loans: [
+        'Aadhaar Card',
+        'PAN Card',
+        'Address Proof',
+        'Income Proof (Salary slips / Income certificate)',
+        'Bank Statements (Last 6 months)',
+        'Passport Photos',
+        'Application Form'
+    ],
+    cards: [
+        'Bank Account Number',
+        'Aadhaar Card',
+        'PAN Card',
+        'Application Form',
+        'Registered Mobile Number'
+    ],
+    credit: [
+        'Bank Account Number',
+        'Aadhaar Card',
+        'PAN Card',
+        'Application Form',
+        'Registered Mobile Number'
+    ],
+    internet: [
+        'Bank Account Number',
+        'Registered Mobile Number',
+        'Debit Card Details',
+        'Identity Proof (Aadhaar/PAN)',
+        'Application Form (sometimes)'
+    ],
+    kyc: [
+        'Aadhaar Card',
+        'PAN Card',
+        'Address Proof',
+        'Passport Size Photos',
+        'Mobile Number',
+        'Email ID'
+    ]
+};
+
+let currentBankCategory = '';
+let bankCheckedDocs = {};
+
+function openBankModal(category) {
+    currentBankCategory = category;
+    document.getElementById('bankTitle').innerText = category.charAt(0).toUpperCase() + category.slice(1).replace('_', ' ') + ' Documents Needed';
+    document.getElementById('bankModal').style.display = 'flex';
+    renderBankDocs();
+}
+
+function closeBankModal() {
+    document.getElementById('bankModal').style.display = 'none';
+}
+
+function renderBankDocs() {
+    const container = document.getElementById('bankDocsList');
+    container.innerHTML = '';
+
+    const req = bankDocs[currentBankCategory] || [];
+
+    // ensure checkedDocs has keys
+    req.forEach(d => { if (bankCheckedDocs[d] === undefined) bankCheckedDocs[d] = false; });
+
+    // render checkboxes
+    req.forEach((doc, idx) => {
+        const id = 'bank_doc_' + idx;
+        const div = document.createElement('div');
+        div.style.padding = '6px 0';
+        div.innerHTML = `<label style="cursor:pointer"><input type="checkbox" id="${id}" ${bankCheckedDocs[doc] ? 'checked' : ''} onchange="toggleBankDoc(${idx})"> ${doc}</label>`;
+        container.appendChild(div);
+    });
+
+    updateBankProgress();
+}
+
+function toggleBankDoc(idx) {
+    const container = document.getElementById('bankDocsList');
+    const inputs = container.querySelectorAll('input[type=checkbox]');
+    const labels = Array.from(container.querySelectorAll('div')).filter(d=>d.querySelector('input'));
+    if (inputs[idx]) {
+        const labelText = labels[idx].innerText.trim();
+        bankCheckedDocs[labelText] = inputs[idx].checked;
+    }
+    updateBankProgress();
+}
+
+function updateBankProgress() {
+    const container = document.getElementById('bankDocsList');
+    const labels = Array.from(container.querySelectorAll('div')).filter(d=>d.querySelector('input'));
+    const requiredCount = labels.length;
+    let checkedCount = 0;
+    labels.forEach(div => {
+        const txt = div.innerText.trim();
+        if (bankCheckedDocs[txt]) checkedCount++;
+    });
+    const percent = requiredCount === 0 ? 0 : Math.round((checkedCount / requiredCount) * 100);
+    document.getElementById('bankPercentLabel').innerText = percent + '%';
+    document.getElementById('bankProgressBar').style.width = percent + '%';
+}
+
+function doneBankModal() {
+    const container = document.getElementById('bankDocsList');
+    const labels = Array.from(container.querySelectorAll('div')).filter(d=>d.querySelector('input'));
+    const requiredCount = labels.length;
+    let checkedCount = 0;
+    labels.forEach(div => {
+        const txt = div.innerText.trim();
+        if (bankCheckedDocs[txt]) checkedCount++;
+    });
+    if (requiredCount > 0 && checkedCount === requiredCount) {
+        closeBankModal();
+        currentService = 'Bank';
+        openAppointmentModal();
+    } else {
+        closeBankModal();
+    }
+}
+
+// Officer Dashboard Functions
+function updateStatus(button, status) {
+    if (!currentUser || !currentUser.role) {
+        alert('User role not found. Please login again.');
+        return;
+    }
+
+    const row = button.closest('tr');
+    const category = row.cells[1]?.innerText.trim().toLowerCase() || '';
+    const isBankCategory = ['bank', 'loan', 'account', 'credit'].some(k => category.includes(k));
+    const isGovernmentCategory = ['pension', 'certificate', 'land', 'ration', 'aadhaar', 'welfare'].some(k => category.includes(k));
+
+    if (currentUser.role === 'BankOfficer' && !isBankCategory) {
+        alert('Bank officer can only approve/reject bank services.');
+        return;
+    }
+    if (currentUser.role === 'GazettedOfficer' && !isGovernmentCategory) {
+        alert('Gazetted officer can only approve/reject government services.');
+        return;
+    }
+
+    const statusSpan = row.querySelector('.status');
+    const statusText = status === 'approved' ? 'Approved' : 'Rejected';
+    statusSpan.textContent = statusText;
+    statusSpan.className = 'status ' + status;
+}
+
+function filterOfficerRequests() {
+    const table = document.getElementById('appointmentsTable');
+    const rows = table.querySelectorAll('tr');
+    rows.forEach(row => {
+        if (row.querySelector('th')) return; // keep header
+        const categoryCell = row.cells[1];
+        if (!categoryCell) return;
+        const category = categoryCell.innerText.trim().toLowerCase();
+
+        const bankKeywords = ['bank', 'loan', 'account', 'credit'];
+        const governmentKeywords = ['pension', 'certificate', 'land', 'ration', 'aadhaar', 'welfare'];
+        const isBankCategory = bankKeywords.some(k => category.includes(k));
+        const isGovernmentCategory = governmentKeywords.some(k => category.includes(k));
+
+        if (currentUser.role === 'BankOfficer') {
+            row.style.display = isBankCategory ? '' : 'none';
+        } else if (currentUser.role === 'GazettedOfficer') {
+            row.style.display = isGovernmentCategory ? '' : 'none';
+        }
+    });
+}
+
+function logout(event) {
+    // Prevent default link behavior if called from event
+    if (event) event.preventDefault();
+    // Reset to login
+    document.getElementById('loginSection').style.display = 'flex';
+    document.getElementById('citizenInterface').style.display = 'none';
+    document.getElementById('officerDashboard').style.display = 'none';
+    // Clear form
+    document.getElementById('loginForm').reset();
+    // Clear any session data
+    window.currentUser = null;
+    userBookings = [];
+}
+</script>
+</body>
+</html>
